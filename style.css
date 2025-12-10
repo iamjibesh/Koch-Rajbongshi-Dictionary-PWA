@@ -1,0 +1,234 @@
+/* --- NEW KOCH RAJBONGSHI COLOR THEME --- */
+:root {
+  /* Primary Brand Color: Forest Green */
+  --primary: #2e7d32;
+  /* Secondary Accent: Mustard Yellow/Gold */
+  --secondary: #f9a825;
+
+  /* Backgrounds - A warmer off-white */
+  --bg-color: #f9faf7;
+  --card-bg: #ffffff;
+
+  /* Text Colors */
+  --text-main: #1f2937;
+  --text-sub: #6b7280;
+
+  /* Tag/Pill Colors (Yellow Theme) */
+  --accent-pill: #fff9c4; /* Very pale yellow background */
+  --accent-text: #af6200; /* Darker, readable yellow-brown text */
+
+  /* Shadows (Unchanged) */
+  --shadow: 0 4px 6px -1px rgba(46, 125, 50, 0.1),
+    0 2px 4px -1px rgba(46, 125, 50, 0.06);
+}
+
+body {
+  /* Using Noto Sans as discussed for better Assamese support */
+  font-family: "Noto Sans", "Inter", sans-serif;
+  background-color: var(--bg-color);
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--text-main);
+}
+
+/* --- Hero Section (Modern Gradient & Shape) --- */
+.hero-section {
+  position: relative; /* Needed for the decorative circle */
+  overflow: hidden; /* Hides the circle if it goes outside */
+
+  /* THE UPGRADE: A rich gradient instead of solid green */
+  background: linear-gradient(135deg, #145a32 0%, #2e7d32 100%);
+
+  color: white;
+  padding: 50px 20px 40px 20px; /* More breathing room */
+  text-align: center;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  margin-bottom: -25px;
+  box-shadow: 0 10px 25px -10px rgba(20, 90, 50, 0.5); /* Soft, deep shadow */
+}
+
+/* Hero Section */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.1); /* Very faint white */
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.main-title {
+  margin: 0;
+  /* NEW FONT: Poppins is geometric and trendy */
+  font-family: "Poppins", sans-serif;
+  font-size: 36px; /* Bigger */
+  font-weight: 800; /* Extra Bold */
+  line-height: 1.1;
+  letter-spacing: -1px; /* Tighter letters look more modern */
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Slight lift from bg */
+}
+
+.subtitle {
+  margin: 12px 0 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  /* Pill shape for subtitle */
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: #ffd54f; /* Brighter Gold */
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* --- Tweak the Sticky Header to overlap nicely --- */
+.app-header {
+  background: transparent; /* Remove background color initially */
+  backdrop-filter: none; /* Remove blur initially */
+  border-bottom: none;
+  padding-top: 0;
+}
+
+/* NOTE: To make the search bar look like it is "floating" over the green header,
+   we add a margin to the search container 
+*/
+.search-container {
+  margin-top: 10px;
+}
+
+/* --- Floating Header --- */
+.app-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9); /* Slightly more opaque */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 16px 20px;
+  z-index: 100;
+  /* A subtle green border at the bottom */
+  border-bottom: 2px solid rgba(46, 125, 50, 0.1);
+}
+
+.search-container {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --- Search Input --- */
+#searchBox {
+  width: 100%;
+  padding: 16px 16px 16px 50px;
+  font-size: 17px;
+  border: 2px solid transparent; /* Prepare for glowing border */
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* When clicking search, glow GREEN */
+#searchBox:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  /* Icon is now Green */
+  color: var(--primary);
+  pointer-events: none;
+}
+
+/* --- Results List --- */
+.results-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-bottom: 80px;
+  min-height: 80vh;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-sub);
+  margin-top: 50px;
+  font-size: 0.95rem;
+}
+
+/* --- Word Cards --- */
+.word-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 22px; /* Slightly more padding */
+  margin-bottom: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(46, 125, 50, 0.05); /* Subtle green border */
+  transition: transform 0.1s active;
+}
+
+.word-card:active {
+  transform: scale(0.98);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* The Main Word appears in GREEN */
+.word-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+}
+
+/* The Tag appears in YELLOW */
+.word-type {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--accent-pill);
+  color: var(--accent-text);
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.word-meaning {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+/* The example box has a YELLOW accent border */
+.word-example {
+  font-size: 15px;
+  color: var(--text-sub);
+  background: #fffde7; /* Very light yellow bg */
+  padding: 12px 16px;
+  border-radius: 8px;
+  /* Yellow border on the left */
+  border-left: 4px solid var(--secondary);
+  font-style: italic;
+}
